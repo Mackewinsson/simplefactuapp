@@ -5,6 +5,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { APP_DISPLAY_NAME } from "@/lib/branding";
+import { defaultOpenGraphImage } from "@/lib/seo";
 import { siteRobots } from "@/lib/seo/robots";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import "./globals.css";
@@ -28,9 +29,11 @@ export const metadata: Metadata = {
     siteName: APP_DISPLAY_NAME,
     locale: "es_ES",
     type: "website",
+    images: defaultOpenGraphImage(),
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og-image.png"],
   },
 };
 
@@ -49,35 +52,17 @@ export const viewport: Viewport = {
  * that need it. Public surfaces with their own chrome (`/docs`, `/sign-in`,
  * `/sign-up`) skip it, which keeps `/docs/[slug]` statically prerenderable.
  */
-import {
-  buildOrganizationSchema,
-  buildSoftwareApplicationSchema,
-} from "@/lib/seo/schema";
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const globalSchemas = [
-    buildOrganizationSchema(),
-    buildSoftwareApplicationSchema(),
-  ];
-
   return (
     <ClerkProvider localization={esES}>
       <html
         lang="es"
         className={`${GeistSans.variable} ${GeistMono.variable} ${plusJakartaSans.variable}`}
       >
-        <head>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(globalSchemas),
-            }}
-          />
-        </head>
         <body className="flex min-h-screen flex-col bg-surface font-sans text-fg antialiased">
           {children}
         </body>
