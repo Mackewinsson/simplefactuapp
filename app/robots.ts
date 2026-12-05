@@ -1,48 +1,28 @@
 import type { MetadataRoute } from "next";
+import {
+  AI_CRAWLER_USER_AGENTS,
+  MARKETING_ALLOW,
+  PRIVATE_DISALLOW,
+} from "@/lib/seo/robots-paths";
 import { getSiteUrl } from "@/lib/seo/site-url";
+
+function publicCrawlRule(userAgent: string) {
+  return {
+    userAgent,
+    allow: [...MARKETING_ALLOW],
+    disallow: [...PRIVATE_DISALLOW],
+  };
+}
 
 export default function robots(): MetadataRoute.Robots {
   const base = getSiteUrl();
 
   return {
     rules: [
-      {
-        userAgent: "*",
-        allow: [
-          "/",
-          "/blog",
-          "/docs",
-          "/legal/",
-          "/integraciones",
-          "/herramientas",
-        ],
-        disallow: [
-          "/invoices",
-          "/invoices/",
-          "/admin",
-          "/admin/",
-          "/settings",
-          "/settings/",
-          "/customers",
-          "/customers/",
-          "/products",
-          "/products/",
-          "/dashboard",
-          "/dashboard/",
-          "/partner",
-          "/partner/",
-          "/onboarding",
-          "/welcome",
-          "/welcome/",
-          "/sign-in",
-          "/sign-up",
-          "/admin-access-denied",
-          "/partner-access-denied",
-          "/api/",
-        ],
-      },
+      publicCrawlRule("*"),
+      ...AI_CRAWLER_USER_AGENTS.map((ua) => publicCrawlRule(ua)),
     ],
     sitemap: `${base}/sitemap.xml`,
+    host: new URL(base).host,
   };
 }
-

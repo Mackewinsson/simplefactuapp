@@ -10,10 +10,9 @@ export interface BreadcrumbItem {
   url: string;
 }
 
-export function buildOrganizationSchema() {
+function organizationNode() {
   const base = getSiteUrl();
   return {
-    "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${base}/#organization`,
     name: "Simple*Factu",
@@ -27,19 +26,19 @@ export function buildOrganizationSchema() {
       "https://github.com/Mackewinsson/simplefactuapp",
     ],
     description:
-      "Infraestructura API y Software de Facturación Electrónica Veri*Factu para Autónomos, Pymes y Desarrolladores conforme al RD 1007/2023 y OM HAC/1177/2024.",
+      "Infraestructura API y software de facturación compatible con Veri*Factu para autónomos, pymes y desarrolladores (RD 1007/2023, OM HAC/1177/2024).",
   };
 }
 
-export function buildSoftwareApplicationSchema() {
+function softwareApplicationNode() {
   const base = getSiteUrl();
   return {
-    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": `${base}/#software`,
-    name: "Simple*Factu Veri*Factu API",
+    name: "Simple*Factu",
     operatingSystem: "Web-based",
     applicationCategory: "BusinessApplication",
+    url: base,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "EUR",
@@ -48,11 +47,55 @@ export function buildSoftwareApplicationSchema() {
       offerCount: "3",
     },
     publisher: {
-      "@type": "Organization",
       "@id": `${base}/#organization`,
     },
     description:
-      "Software SIF y API de emisión Veri*Factu homologada para el envío en tiempo real de registros de facturación con huella SHA-256 a la AEAT.",
+      "Software y API para enviar facturas a la AEAT bajo Veri*Factu: huellas, encadenamiento y envío SOAP gestionados en el servidor.",
+  };
+}
+
+function webSiteNode() {
+  const base = getSiteUrl();
+  return {
+    "@type": "WebSite",
+    "@id": `${base}/#website`,
+    url: base,
+    name: "Simple*Factu",
+    description:
+      "Software y API Veri*Factu para autónomos y pymes en España",
+    inLanguage: "es",
+    publisher: {
+      "@id": `${base}/#organization`,
+    },
+  };
+}
+
+export function buildOrganizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    ...organizationNode(),
+  };
+}
+
+export function buildSoftwareApplicationSchema() {
+  return {
+    "@context": "https://schema.org",
+    ...softwareApplicationNode(),
+  };
+}
+
+export function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    ...webSiteNode(),
+  };
+}
+
+/** Landing page: Organization + SoftwareApplication + WebSite in one graph. */
+export function buildHomePageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [webSiteNode(), organizationNode(), softwareApplicationNode()],
   };
 }
 

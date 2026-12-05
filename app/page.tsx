@@ -8,62 +8,21 @@ import { LeadForm } from "./LeadForm";
 import { BlogCarousel } from "./BlogCarousel";
 import { articles } from "@/lib/blog/articles";
 import { absoluteTitle } from "@/lib/branding";
-import { publicRobots } from "@/lib/seo/robots";
-import { canonicalUrl, getSiteUrl } from "@/lib/seo/site-url";
+import { buildPublicPageMetadata } from "@/lib/seo";
+import { buildHomePageJsonLd } from "@/lib/seo/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+const homeTitle = "Software Veri*Factu para autónomos y pymes | Simple*Factu";
+const homeDescription =
+  "Programa y API Veri*Factu para enviar facturas a la AEAT. Integra FactuSOL, ContaSimple u Odoo. Plan gratuito y sandbox para developers.";
 
 export const metadata: Metadata = {
-  title: absoluteTitle("Software Veri*Factu para autónomos y pymes | Simple*Factu"),
-  description:
-    "Programa y API Veri*Factu para enviar facturas a la AEAT. Integra FactuSOL, ContaSimple u Odoo. Plan gratuito y sandbox para developers.",
-  robots: publicRobots,
-  alternates: {
-    canonical: canonicalUrl("/"),
-  },
-  openGraph: {
-    title: "Software Veri*Factu para autónomos y pymes | Simple*Factu",
-    description:
-      "Programa y API Veri*Factu para enviar facturas a la AEAT. Integra FactuSOL, ContaSimple u Odoo. Plan gratuito y sandbox para developers.",
-    url: canonicalUrl("/"),
-    siteName: "Simple*Factu",
-    locale: "es_ES",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Software Veri*Factu para autónomos y pymes | Simple*Factu",
-    description:
-      "Programa y API Veri*Factu para enviar facturas a la AEAT. Integra FactuSOL, ContaSimple u Odoo. Plan gratuito y sandbox para developers.",
-  },
-};
-
-const homepageJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${getSiteUrl()}/#website`,
-      "url": getSiteUrl(),
-      "name": "Simple*Factu",
-      "description":
-        "Software y API Veri*Factu para autónomos y pymes en España",
-      "inLanguage": "es",
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${getSiteUrl()}/#software`,
-      "name": "Simple*Factu",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "All",
-      "url": getSiteUrl(),
-      "description":
-        "Cumple Veri*Factu (RD 1007/2023, OM HAC/1177/2024) sin tocar la AEAT.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "EUR",
-      },
-    },
-  ],
+  title: absoluteTitle(homeTitle),
+  ...buildPublicPageMetadata({
+    title: homeTitle,
+    description: homeDescription,
+    path: "/",
+  }),
 };
 
 import { getDefaultAppRedirect } from "@/lib/auth/app-role";
@@ -77,10 +36,7 @@ export default async function PublicHomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
-      />
+      <JsonLd data={buildHomePageJsonLd()} />
       <div className="flex min-h-screen flex-col premium-glow-bg">
       {/* ── Public header ─────────────────────────────── */}
       <header className="sticky top-0 z-50 border-b border-outline-soft/80 bg-surface/85 backdrop-blur-md">
