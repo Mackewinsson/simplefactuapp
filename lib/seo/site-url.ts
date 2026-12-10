@@ -1,3 +1,5 @@
+import { isProductionSite } from "./robots";
+
 const DEFAULT_ORIGIN = "https://simplefactu.com";
 
 /** Canonical public origin (always https; apex domain in production). */
@@ -6,7 +8,7 @@ export function getSiteUrl(): string {
   try {
     const url = new URL(raw);
     url.protocol = "https:";
-    if (process.env.VERCEL_ENV === "production") {
+    if (isProductionSite()) {
       url.hostname = "simplefactu.com";
     }
     return url.origin;

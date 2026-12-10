@@ -7,6 +7,7 @@ export const MARKETING_ALLOW = [
   "/integraciones",
   "/herramientas",
   "/llms.txt",
+  "/api/openapi.json",
 ] as const;
 
 /** App, auth and API routes — not for search or AI training crawls. */

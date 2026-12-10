@@ -6,7 +6,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     // Production: one canonical host so Google does not see duplicate www + apex URLs.
-    if (process.env.VERCEL_ENV !== "production") return [];
+    const isProduction =
+      process.env.VERCEL_ENV === "production" ||
+      (!process.env.VERCEL_ENV && process.env.NODE_ENV === "production");
+    if (!isProduction) return [];
     return [
       {
         source: "/:path*",
